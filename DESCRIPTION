@@ -1,0 +1,42 @@
+Package: tripwire
+Type: Package
+Title: Reactive Filesystem Watchers and Scheduled Triggers for R
+Version: 0.1.0
+Authors@R: c(
+    person("Lawrence Daniel", "Garba",
+           email = "lawrence@infosights.consulting",
+           role  = c("aut", "cre"),
+           comment = c(ORCID = "YOUR-ORCID-HERE"))
+  )
+Description: Provides a declarative API for reacting to filesystem events
+    (file creation, modification, deletion, rename) and time-based schedule
+    triggers from within an R session. Watchers are backed by native OS
+    APIs (inotify on Linux, ReadDirectoryChangesW on Windows, kqueue on macOS)
+    via a compiled C++ layer using Rcpp. Callbacks can be protected by
+    composable guards (disk space, memory, network reachability) and
+    throttled to suppress bursts. A cron-style scheduler (on_schedule()) is
+    provided via the 'later' package for in-session time-based triggers.
+    Designed for data pipeline automation, live-reload workflows, and
+    file-drop ingestion for African macroeconomic and institutional data
+    infrastructure.
+License: MIT + file LICENSE
+URL: https://github.com/laws2020/tripwire
+BugReports: https://github.com/laws2020/tripwire/issues
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+LinkingTo:
+    Rcpp
+Imports:
+    Rcpp,
+    cli,
+    jsonlite
+Suggests:
+    later (>= 1.3.0),
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+Depends:
+    R (>= 4.1.0)
+SystemRequirements: C++17
